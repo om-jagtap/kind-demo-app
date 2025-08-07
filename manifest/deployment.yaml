@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kind-demo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kind-demo
+
+  template:
+    metadata:
+      labels:
+        app: kind-demo
+
+    spec:
+      containers:
+        - name: kind-demo-app
+          image: kind-demo-app:latest
+          imagePullPolicy: Never
+          ports: 
+          - containerPort: 5000 
+  
